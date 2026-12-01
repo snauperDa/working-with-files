@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 #include <iomanip>
+#include <ctime>
 
 using namespace std;
 
@@ -56,12 +57,18 @@ int main () {
   string lineFile;
   int countLineFile = 0;
   int sumAgeCar = 0;
+  int year;
   vector<Car> carsGarage;
   vector<string> fields;
   Car tempCar;
   string brandCar;
 
   ifstream file("text.txt");
+
+  time_t now = time(nullptr);
+  tm* local_time = localtime(&now);
+    
+  year = 1900 + local_time->tm_year;
 
   if (!file.is_open()) {
     cout << "INVALID: file not found";
@@ -77,13 +84,13 @@ int main () {
       continue;
     }
 
-    tempCar.brand       = fields[0];
+    tempCar.brand = fields[0];
 
     if (!readInt(fields[1], tempCar.year)) {
       continue;
     }
 
-    tempCar.owner       = fields[2];
+    tempCar.owner = fields[2];
     tempCar.plateNumber = fields[3];
 
     cout << tempCar.brand       << '\t' << tempCar.owner << '\t'
@@ -110,7 +117,7 @@ int main () {
            << car.plateNumber << '\t' << car.year << '\n';
 
       ++countLineFile;
-      sumAgeCar += 2026 - car.year;
+      sumAgeCar += year - car.year;
     }
   }
 
