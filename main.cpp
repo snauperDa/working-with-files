@@ -22,12 +22,13 @@ struct Car {
   string plateNumber;
 };
 
-vector<string> splitFields(const string& line) {
+vector<string> splitFields(string line) {
   vector<string> fields;
   size_t start = 0;
+  size_t separator;
 
   while (true) {
-    size_t separator = line.find(';', start);
+    separator = line.find(';', start);
 
     if (separator == string::npos) {
       fields.push_back(line.substr(start));
@@ -36,13 +37,13 @@ vector<string> splitFields(const string& line) {
 
     fields.push_back(line.substr(start, separator - start));
     
-    start = separator + 1;
+    start = ++separator;
   }
 
   return fields;
 }
 
-bool readInt(const string& text, int& value) {
+bool readInt(string text, int value) {
   istringstream parser(text);
   char extra;
 
@@ -100,7 +101,8 @@ int main () {
   }
 
   int oldYearCar = carsGarage[0].year;
-  for (const auto& element: carsGarage) {
+  
+  for (auto& element: carsGarage) {
     if (element.year < oldYearCar) {
         oldYearCar = element.year;
     }
@@ -111,7 +113,7 @@ int main () {
   
   getline(cin, brandCar);
 
-  for (const auto& car : carsGarage) {
+  for (auto& car : carsGarage) {
     if (car.brand == brandCar) {
       cout << car.brand << '\t' << car.owner << '\t'
            << car.plateNumber << '\t' << car.year << '\n';
